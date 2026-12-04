@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Love Letter For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff7f9;
+      --bg-blush: #ffeef2;
+      --rose-deep: #be123c;
+      --rose-crimson: #9f1239;
+      --rose-soft: #fda4af;
+      --rose-pastel: #fecdd3;
+      --ink-dark: #3f1d28;
+      --ink-muted: #7c4d5b;
+      --paper-cream: #fffdfa;
+      --gold-warm: #d4a373;
+      --shadow-soft: 0 20px 45px -15px rgba(159, 18, 57, 0.16);
+      --letter-font: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #fff 0%, var(--bg-cream) 48%, var(--bg-blush) 100%);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #bouquet-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .floating-particle {
+      position: absolute;
+      bottom: -40px;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 25px)) rotate(var(--spin, 240deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(255, 250, 251, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(253, 164, 175, 0.35);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--rose-crimson);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .save-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fff1f2;
+      color: var(--rose-deep);
+      border: 1px solid rgba(253, 164, 175, 0.6);
+      transition: opacity 0.25s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(190, 18, 60, 0.22);
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(159, 18, 57, 0.06);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: #fff1f2;
+      border-color: var(--rose-soft);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      border-color: var(--rose-deep);
+      color: var(--rose-crimson);
+    }
+
+    .stage {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 16px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #envelope-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 150px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #envelope-view.hidden {
+      display: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bunny-stage {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 44px;
+      margin-bottom: -16px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bunny-actor {
+      width: 74px;
+      height: 76px;
+      transform: translateY(14px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 6px 10px rgba(159, 18, 57, 0.12));
+    }
+
+    .bunny-actor.peek-more {
+      transform: translateY(2px);
+    }
+
+    .bunny-actor.hop {
+      animation: bunnyHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bunnyHop {
+      0% { transform: translateY(4px) scale(1); }
+      45% { transform: translateY(-20px) scale(1.06, 0.96); }
+      100% { transform: translateY(2px) scale(1); }
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.48 / 1;
+      background: linear-gradient(160deg, #ffd6e0 0%, #ffc2d1 55%, #ffb3c6 100%);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      z-index: 5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 20px 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-box.shake {
+      animation: envelopeTap 0.36s ease;
+    }
+
+    @keyframes envelopeTap {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-1.5deg) scale(1.015); }
+      65% { transform: rotate(1.5deg) scale(1.015); }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #ffe5ec 0%, #ffc8d7 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 6;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(159, 18, 57, 0.12));
+    }
+
+    .envelope-box.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 179, 198, 0.35));
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.24), rgba(255, 165, 188, 0.38));
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #ffadc2 0%, #ffc4d4 75%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 6;
+      pointer-events: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .recipient-badge {
+      position: relative;
+      z-index: 10;
+      margin-top: auto;
+      background: rgba(255, 253, 250, 0.92);
+      border: 1px dashed rgba(190, 18, 60, 0.35);
+      border-radius: 10px;
+      padding: 6px 16px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--rose-crimson);
+      text-align: center;
+      min-width: 210px;
+      max-width: 90%;
+      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
+      outline: none;
+      cursor: text;
+    }
+
+    .recipient-badge:focus {
+      border-style: solid;
+      border-color: var(--rose-deep);
+      background: #ffffff;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 12;
+      margin-top: 14px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 32% 30%, #e11d48 0%, #be123c 55%, #881337 100%);
+      box-shadow:
+        0 10px 22px rgba(136, 19, 55, 0.42),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(76, 5, 25, 0.55);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.91);
+    }
+
+    .wax-seal-inner {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 228, 230, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tap-status {
+      margin-top: 18px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .tap-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(253, 164, 175, 0.7);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rose-crimson);
+      box-shadow: 0 4px 14px rgba(159, 18, 57, 0.08);
+    }
+
+    .tap-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .tap-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fecdd3;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .tap-dot.filled {
+      background: var(--rose-deep);
+      transform: scale(1.2);
+    }
+
+    .tap-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    #letter-view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: letterReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #letter-view.visible {
+      display: flex;
+    }
+
+    @keyframes letterReveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(253, 164, 175, 0.55);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(159, 18, 57, 0.06);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .font-chip {
+      border: 1px solid rgba(190, 18, 60, 0.2);
+      background: #fff7f9;
+      color: var(--ink-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-chip.active {
+      background: var(--rose-deep);
+      color: #ffffff;
+      border-color: var(--rose-deep);
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid rgba(190, 18, 60, 0.25);
+      background: #ffffff;
+      color: var(--rose-crimson);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .tool-btn:hover {
+      background: #fff1f2;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tool-btn.primary {
+      background: var(--rose-deep);
+      color: #ffffff;
+      border-color: var(--rose-deep);
+    }
+
+    .tool-btn.primary:hover {
+      background: var(--rose-crimson);
+    }
+
+    .stationery-card {
+      position: relative;
+      background: var(--paper-cream);
+      border-radius: 20px;
+      padding: 36px 28px 44px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      background-image: linear-gradient(to bottom, transparent 39px, rgba(253, 164, 175, 0.18) 40px);
+      background-size: 100% 40px;
+    }
+
+    @media (min-width: 640px) {
+      .stationery-card {
+        padding: 46px 52px 56px;
+      }
+    }
+
+    .letter-header-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(253, 164, 175, 0.6);
+    }
+
+    .letter-salutation {
+      font-family: var(--letter-font);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--rose-crimson);
+    }
+
+    .letter-date {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    #letter-editor {
+      min-height: 360px;
+      outline: none;
+      font-family: var(--letter-font);
+      font-size: 1.38rem;
+      line-height: 1.75;
+      color: var(--ink-dark);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    #letter-editor p {
+      margin: 0 0 1em 0;
+    }
+
+    #letter-editor:empty::before {
+      content: "Start writing your love letter here... Click 'Insert Photo' anytime to drop a Polaroid memory right between your sentences.";
+      color: rgba(124, 77, 91, 0.45);
+      font-style: italic;
+      pointer-events: none;
+    }
+
+    .polaroid-block {
+      display: block;
+      width: min(290px, 88%);
+      margin: 22px auto;
+      padding: 12px 12px 16px;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(63, 29, 40, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      transform: rotate(var(--tilt, -1.2deg));
+      user-select: none;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid-block:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .polaroid-block img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 3px;
+      background: #fff1f2;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      outline: none;
+      padding: 2px 6px;
+      border-radius: 4px;
+      user-select: text;
+    }
+
+    .polaroid-caption:focus {
+      background: #fff7f9;
+      box-shadow: inset 0 0 0 1px rgba(190, 18, 60, 0.3);
+    }
+
+    .polaroid-remove {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(190, 18, 60, 0.25);
+      background: #ffffff;
+      color: var(--rose-crimson);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .polaroid-remove:hover {
+      background: #ffe4e6;
+    }
+
+    .letter-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="bouquet-layer" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand-group">
+      <h1 class="brand-title">A Little Love Letter For You</h1>
+      <span id="save-status" class="save-pill">Saved</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="bouquet-toggle-btn" class="pill-btn" aria-pressed="false">
+        <span id="bouquet-icon">🌸</span>
+        <span id="bouquet-label">Bouquet Mode: Off</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section id="envelope-view" aria-label="Sealed Love Letter">
+      <div class="envelope-wrapper">
+        <div class="bunny-stage" id="bunny-stage"></div>
+
+        <div class="envelope-box" id="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+
+          <div
+            id="recipient-label"
+            class="recipient-badge"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Recipient name"
+          >For My Favorite Person</div>
+
+          <button
+            type="button"
+            id="wax-seal-btn"
+            class="wax-seal-btn"
+            aria-label="Tap 5 times to break the heart seal"
+          >
+            <div class="wax-seal-inner" id="wax-seal-svg"></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="tap-status">
+        <div class="tap-counter-pill">
+          <span id="tap-label-text">Tap the heart seal to open (0/5)</span>
+          <span class="tap-dots" id="tap-dots">
+            <span class="tap-dot"></span>
+            <span class="tap-dot"></span>
+            <span class="tap-dot"></span>
+            <span class="tap-dot"></span>
+            <span class="tap-dot"></span>
+          </span>
+        </div>
+        <div class="tap-hint">Tip: You can tap "For My Favorite Person" on the envelope to edit the name.</div>
+      </div>
+    </section>
+
+    <section id="letter-view" aria-label="Love Letter Editor">
+      <div class="editor-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Handwriting:</span>
+          <button type="button" class="font-chip active" data-font="'Cormorant Garamond', Georgia, serif" style="font-family: 'Cormorant Garamond', serif;">Romantic Serif</button>
+          <button type="button" class="font-chip" data-font="'Lora', Georgia, serif" style="font-family: 'Lora', serif;">Classic Lora</button>
+          <button type="button" class="font-chip" data-font="'Caveat', cursive" style="font-family: 'Caveat', cursive; font-size: 1rem;">Handwritten</button>
+        </div>
+
+        <div class="toolbar-group">
+          <input type="file" id="photo-file-input" accept="image/*" hidden />
+          <button type="button" id="insert-photo-btn" class="tool-btn">
+            <span>📷</span>
+            <span>Insert Photo</span>
+          </button>
+          <button type="button" id="reseal-btn" class="tool-btn">
+            <span>💌</span>
+            <span>Re-seal Envelope</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="stationery-card">
+        <div class="letter-header-ornament">
+          <span class="letter-salutation" id="letter-salutation-display">For My Favorite Person,</span>
+          <span class="letter-date" id="letter-date-display"></span>
+        </div>
+
+        <div
+          id="letter-editor"
+          contenteditable="true"
+          spellcheck="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Love letter text"
+        ></div>
+      </article>
+
+      <div class="letter-footer-actions">
+        <button type="button" id="reset-letter-btn" class="tool-btn" style="color: var(--ink-muted);">
+          Reset to Default Note
+        </button>
+        <button type="button" id="export-html-btn" class="tool-btn primary">
+          <span>⬇️</span>
+          <span>Download Standalone HTML</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast-banner" role="status"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'love_letter_keepsake_v1';
+
+      const DEFAULT_LETTER_HTML = `
+        <p>Every time I think about you, my day immediately feels lighter and warmer. I wanted to make a small, quiet space just for you—something you can open whenever you want a reminder of how deeply you are appreciated.</p>
+        <p>You can click anywhere right here to write as much as you want, paste notes from your phone, or tap <strong>Insert Photo</strong> above to place Polaroid pictures right between your paragraphs.</p>
+        <p>No matter how busy life gets, you are always my favorite part of the day.</p>
+      `;
+
+      let state = {
+        recipient: 'For My Favorite Person',
+        font: "'Cormorant Garamond', Georgia, serif",
+        bouquetMode: false,
+        isOpened: false,
+        letterHtml: DEFAULT_LETTER_HTML
+      };
+
+      let tapCount = 0;
+      const MAX_TAPS = 5;
+      let bouquetTimer = null;
+      let savedRange = null;
+      let saveDebounce = null;
+
+      const envelopeView = document.getElementById('envelope-view');
+      const letterView = document.getElementById('letter-view');
+      const envelopeBox = document.getElementById('envelope-box');
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const waxSealSvg = document.getElementById('wax-seal-svg');
+      const tapLabelText = document.getElementById('tap-label-text');
+      const tapDots = document.querySelectorAll('#tap-dots .tap-dot');
+      const recipientLabel = document.getElementById('recipient-label');
+      const salutationDisplay = document.getElementById('letter-salutation-display');
+      const dateDisplay = document.getElementById('letter-date-display');
+      const letterEditor = document.getElementById('letter-editor');
+      const fontChips = document.querySelectorAll('.font-chip');
+      const insertPhotoBtn = document.getElementById('insert-photo-btn');
+      const photoFileInput = document.getElementById('photo-file-input');
+      const resealBtn = document.getElementById('reseal-btn');
+      const exportHtmlBtn = document.getElementById('export-html-btn');
+      const resetLetterBtn = document.getElementById('reset-letter-btn');
+      const bouquetToggleBtn = document.getElementById('bouquet-toggle-btn');
+      const bouquetLabel = document.getElementById('bouquet-label');
+      const bouquetLayer = document.getElementById('bouquet-layer');
+      const saveStatus = document.getElementById('save-status');
+      const toastEl = document.getElementById('toast');
+
+      function createBunnySVG(variant) {
+        const earTilt = variant === 'left' ? '-8' : '8';
+        const bowColor = variant === 'left' ? '#fb7185' : '#f43f5e';
+        return `
+          <svg viewBox="0 0 90 92" width="74" height="76" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(${earTilt} 32 34)">
+              <ellipse cx="32" cy="22" rx="8.5" ry="20" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+              <ellipse cx="32" cy="23" rx="4.2" ry="14" fill="#ffe4e6"/>
+            </g>
+            <g transform="rotate(${-earTilt} 58 34)">
+              <ellipse cx="58" cy="22" rx="8.5" ry="20" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+              <ellipse cx="58" cy="23" rx="4.2" ry="14" fill="#ffe4e6"/>
+            </g>
+            <ellipse cx="45" cy="58" rx="26" ry="22" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+            <circle cx="36" cy="55" r="3" fill="#4c1d2c"/>
+            <circle cx="37" cy="54" r="1" fill="#ffffff"/>
+            <circle cx="54" cy="55" r="3" fill="#4c1d2c"/>
+            <circle cx="55" cy="54" r="1" fill="#ffffff"/>
+            <ellipse cx="29" cy="61" rx="4.5" ry="2.8" fill="#fecdd3"/>
+            <ellipse cx="61" cy="61" rx="4.5" ry="2.8" fill="#fecdd3"/>
+            <path d="M43 60.5C43 59.5 47 59.5 47 60.5C47 61.8 45 63 45 63C45 63 43 61.8 43 60.5Z" fill="#fb7185"/>
+            <path d="M41.5 64.5C43 66.2 44.5 65.5 45 64C45.5 65.5 47 66.2 48.5 64.5" stroke="#7c4d5b" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M45 76L39 72V80L45 76ZM45 76L51 72V80L45 76Z" fill="${bowColor}"/>
+            <circle cx="45" cy="76" r="2.2" fill="#fff1f2"/>
+            <ellipse cx="31" cy="76" rx="6" ry="4.5" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.8"/>
+            <ellipse cx="59" cy="76" rx="6" ry="4.5" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.8"/>
+          </svg>
+        `;
+      }
+
+      function initBunnies() {
+        const bunnyStage = document.getElementById('bunny-stage');
+        bunnyStage.innerHTML = `
+          <div class="bunny-actor" id="bunny-left">${createBunnySVG('left')}</div>
+          <div class="bunny-actor" id="bunny-right">${createBunnySVG('right')}</div>
+        `;
+      }
+
+      function renderSealIcon(taps) {
+        let cracks = '';
+        if (taps >= 1) {
+          cracks += `<path d="M36 14 L33 24 L38 30" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>`;
+        }
+        if (taps >= 2) {
+          cracks += `<path d="M52 20 L45 28 L49 35" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>`;
+        }
+        if (taps >= 3) {
+          cracks += `<path d="M22 38 L32 36 L36 44" stroke="#4c0519" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>`;
+        }
+        if (taps >= 4) {
+          cracks += `<path d="M38 30 L36 44 L41 56" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.9"/>`;
+        }
+
+        waxSealSvg.innerHTML = `
+          <svg viewBox="0 0 72 72" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M36 56C36 56 15 42.5 15 27.5C15 20.8 20.2 16 26.5 16C30.5 16 34.1 18.1 36 21.3C37.9 18.1 41.5 16 45.5 16C51.8 16 57 20.8 57 27.5C57 42.5 36 56 36 56Z"
+              fill="#ffe4e6" stroke="#fecdd3" stroke-width="1.5"/>
+            ${cracks}
+          </svg>
+        `;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function scheduleSave() {
+        saveStatus.textContent = 'Saving...';
+        clearTimeout(saveDebounce);
+        saveDebounce = setTimeout(() => {
+          state.recipient = recipientLabel.textContent.trim() || 'For My Favorite Person';
+          state.letterHtml = letterEditor.innerHTML;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            saveStatus.textContent = 'Saved';
+          } catch (e) {
+            saveStatus.textContent = 'Storage Full (Export HTML)';
+          }
+        }, 300);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = { ...state, ...parsed };
+          }
+        } catch (e) {
+          // Ignore corrupted storage
+        }
+
+        recipientLabel.textContent = state.recipient;
+        updateSalutation();
+        letterEditor.innerHTML = state.letterHtml || DEFAULT_LETTER_HTML;
+        applyFont(state.font, false);
+        bindPolaroidRemoveButtons();
+
+        if (state.bouquetMode) {
+          setBouquetMode(true, false);
+        }
+
+        if (state.isOpened) {
+          openLetterImmediate();
+        }
+      }
+
+      function updateSalutation() {
+        const clean = recipientLabel.textContent.trim() || 'For My Favorite Person';
+        salutationDisplay.textContent = clean.endsWith(',') ? clean : `${clean},`;
+      }
+
+      function applyFont(fontFamily, shouldSave = true) {
+        state.font = fontFamily;
+        document.documentElement.style.setProperty('--letter-font', fontFamily);
+        fontChips.forEach((chip) => {
+          chip.classList.toggle('active', chip.dataset.font === fontFamily);
+        });
+        if (shouldSave) scheduleSave();
+      }
+
+      function handleSealTap(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (tapCount >= MAX_TAPS) return;
+
+        tapCount += 1;
+        renderSealIcon(tapCount);
+
+        tapDots.forEach((dot, idx) => {
+          dot.classList.toggle('filled', idx < tapCount);
+        });
+        tapLabelText.textContent =
+          tapCount < MAX_TAPS
+            ? `Tap the heart seal to open (${tapCount}/${MAX_TAPS})`
+            : 'Opening your love letter...';
+
+        envelopeBox.classList.remove('shake');
+        void envelopeBox.offsetWidth;
+        envelopeBox.classList.add('shake');
+
+        const bLeft = document.getElementById('bunny-left');
+        const bRight = document.getElementById('bunny-right');
+        [bLeft, bRight].forEach((b) => {
+          if (!b) return;
+          b.classList.add('peek-more');
+          b.classList.remove('hop');
+          void b.offsetWidth;
+          b.classList.add('hop');
+        });
+
+        spawnBurstParticles(6);
+
+        if (tapCount >= MAX_TAPS) {
+          envelopeBox.classList.add('opening');
+          spawnBurstParticles(18);
+          setTimeout(() => {
+            state.isOpened = true;
+            scheduleSave();
+            openLetterImmediate();
+          }, 560);
+        }
+      }
+
+      function openLetterImmediate() {
+        envelopeView.classList.add('hidden');
+        letterView.classList.add('visible');
+        updateSalutation();
+      }
+
+      function resealEnvelope() {
+        tapCount = 0;
+        state.isOpened = false;
+        scheduleSave();
+        renderSealIcon(0);
+        tapDots.forEach((d) => d.classList.remove('filled'));
+        tapLabelText.textContent = `Tap the heart seal to open (0/${MAX_TAPS})`;
+        envelopeBox.classList.remove('opening');
+
+        const bLeft = document.getElementById('bunny-left');
+        const bRight = document.getElementById('bunny-right');
+        [bLeft, bRight].forEach((b) => b && b.classList.remove('peek-more', 'hop'));
+
+        letterView.classList.remove('visible');
+        envelopeView.classList.remove('hidden');
+      }
+
+      const PARTICLE_EMOJIS = ['🌸', '🌷', '💗', '🌺', '✨', '💕'];
+
+      function spawnSingleParticle() {
+        const el = document.createElement('span');
+        el.className = 'floating-particle';
+        el.textContent = PARTICLE_EMOJIS[Math.floor(Math.random() * PARTICLE_EMOJIS.length)];
+        const leftPct = Math.random() * 96;
+        const duration = 5.5 + Math.random() * 4.5;
+        const size = 16 + Math.random() * 14;
+        const drift = `${(Math.random() - 0.5) * 90}px`;
+        const spin = `${(Math.random() - 0.5) * 320}deg`;
+
+        el.style.left = `${leftPct}%`;
+        el.style.fontSize = `${size}px`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.setProperty('--drift', drift);
+        el.style.setProperty('--spin', spin);
+
+        bouquetLayer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+      }
+
+      function spawnBurstParticles(count) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(spawnSingleParticle, i * 65);
+        }
+      }
+
+      function setBouquetMode(enabled, shouldSave = true) {
+        state.bouquetMode = enabled;
+        bouquetToggleBtn.classList.toggle('active', enabled);
+        bouquetToggleBtn.setAttribute('aria-pressed', String(enabled));
+        bouquetLabel.textContent = enabled ? 'Bouquet Mode: On' : 'Bouquet Mode: Off';
+
+        clearInterval(bouquetTimer);
+        if (enabled) {
+          spawnBurstParticles(8);
+          bouquetTimer = setInterval(spawnSingleParticle, 650);
+        }
+        if (shouldSave) scheduleSave();
+      }
+
+      function saveSelectionRange() {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) {
+          const range = sel.getRangeAt(0);
+          if (letterEditor.contains(range.commonAncestorContainer)) {
+            savedRange = range.cloneRange();
+          }
+        }
+      }
+
+      function compressImageFile(file, maxDim = 960, quality = 0.84) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function insertPolaroidAtCursor(dataUrl) {
+        const figure = document.createElement('figure');
+        figure.className = 'polaroid-block';
+        figure.contentEditable = 'false';
+        const tilt = (Math.random() * 3.4 - 1.7).toFixed(2);
+        figure.style.setProperty('--tilt', `${tilt}deg`);
+
+        figure.innerHTML = `
+          <button type="button" class="polaroid-remove" title="Remove photo" aria-label="Remove photo">×</button>
+          <img src="${dataUrl}" alt="Memory snapshot" />
+          <figcaption class="polaroid-caption" contenteditable="true" spellcheck="false">A favorite memory ✨</figcaption>
+        `;
+
+        const spacerAfter = document.createElement('p');
+        spacerAfter.innerHTML = '<br>';
+
+        letterEditor.focus();
+        const sel = window.getSelection();
+        if (savedRange && letterEditor.contains(savedRange.commonAncestorContainer)) {
+          sel.removeAllRanges();
+          sel.addRange(savedRange);
+          const range = sel.getRangeAt(0);
+          range.deleteContents();
+          range.insertNode(spacerAfter);
+          range.insertNode(figure);
+          range.setStart(spacerAfter, 0);
+          range.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } else {
+          letterEditor.appendChild(figure);
+          letterEditor.appendChild(spacerAfter);
+        }
+
+        bindPolaroidRemoveButtons();
+        scheduleSave();
+        showToast('Polaroid added! Click its caption to edit.');
+      }
+
+      function bindPolaroidRemoveButtons() {
+        letterEditor.querySelectorAll('.polaroid-remove').forEach((btn) => {
+          btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const block = btn.closest('.polaroid-block');
+            if (block) {
+              block.remove();
+              scheduleSave();
+              showToast('Photo removed');
+            }
+          };
+        });
+      }
+
+      function downloadStandaloneHtml() {
+        state.recipient = recipientLabel.textContent.trim() || 'For My Favorite Person';
+        state.letterHtml = letterEditor.innerHTML;
+
+        const docClone = document.documentElement.cloneNode(true);
+        const cloneEnv = docClone.querySelector('#envelope-view');
+        const cloneLet = docClone.querySelector('#letter-view');
+        const cloneBox = docClone.querySelector('#envelope-box');
+        if (cloneEnv) cloneEnv.classList.remove('hidden');
+        if (cloneLet) cloneLet.classList.remove('visible');
+        if (cloneBox) cloneBox.classList.remove('opening');
+
+        const cloneBouquet = docClone.querySelector('#bouquet-layer');
+        if (cloneBouquet) cloneBouquet.innerHTML = '';
+
+        const cloneRecipient = docClone.querySelector('#recipient-label');
+        if (cloneRecipient) cloneRecipient.textContent = state.recipient;
+
+        const cloneEditor = docClone.querySelector('#letter-editor');
+        if (cloneEditor) cloneEditor.innerHTML = state.letterHtml;
+
+        const exportedState = { ...state, isOpened: false };
+        const seedScript = document.createElement('script');
+        seedScript.textContent = `window.__PRESEEDED_LETTER__ = ${JSON.stringify(exportedState)};`;
+        docClone.querySelector('head').appendChild(seedScript);
+
+        const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = state.recipient
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'love-letter';
+        a.href = url;
+        a.download = `${safeName}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Standalone HTML downloaded!');
+      }
+
+      waxSealBtn.addEventListener('click', handleSealTap);
+
+      recipientLabel.addEventListener('input', () => {
+        updateSalutation();
+        scheduleSave();
+      });
+
+      letterEditor.addEventListener('input', scheduleSave);
+      letterEditor.addEventListener('keyup', saveSelectionRange);
+      letterEditor.addEventListener('mouseup', saveSelectionRange);
+      letterEditor.addEventListener('touchend', saveSelectionRange);
+
+      fontChips.forEach((chip) => {
+        chip.addEventListener('click', () => applyFont(chip.dataset.font, true));
+      });
+
+      insertPhotoBtn.addEventListener('click', () => {
+        saveSelectionRange();
+        photoFileInput.click();
+      });
+
+      photoFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          insertPolaroidAtCursor(dataUrl);
+        } catch (err) {
+          showToast('Could not load that image. Try another photo.');
+        } finally {
+          photoFileInput.value = '';
+        }
+      });
+
+      resealBtn.addEventListener('click', resealEnvelope);
+      exportHtmlBtn.addEventListener('click', downloadStandaloneHtml);
+
+      bouquetToggleBtn.addEventListener('click', () => {
+        setBouquetMode(!state.bouquetMode, true);
+      });
+
+      resetLetterBtn.addEventListener('click', () => {
+        if (confirm('Reset the letter text back to the starter note?')) {
+          letterEditor.innerHTML = DEFAULT_LETTER_HTML;
+          scheduleSave();
+          showToast('Letter reset to starter note');
+        }
+      });
+
+      dateDisplay.textContent = new Date().toLocaleDateString(undefined, {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      initBunnies();
+      renderSealIcon(0);
+
+      if (window.__PRESEEDED_LETTER__) {
+        state = { ...state, ...window.__PRESEEDED_LETTER__, isOpened: false };
+        recipientLabel.textContent = state.recipient;
+        updateSalutation();
+        letterEditor.innerHTML = state.letterHtml;
+        applyFont(state.font, false);
+        bindPolaroidRemoveButtons();
+        if (state.bouquetMode) setBouquetMode(true, false);
+      } else {
+        loadState();
+      }
+    })();
+  </script>
+</body>
+</html>
